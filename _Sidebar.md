@@ -19,6 +19,10 @@
 - [11. Genetics & Genomics Intelligence](11-Genetics-Genomics-Intelligence)
 - [12. Personal Health Records Vault](12-Personal-Health-Records-Vault)
 
+**Pipelines & Visualizations**
+- [21. Medical Data Pipelines (10 PIP)](21-Medical-Data-Pipelines-PIP-Architecture)
+- [22. Clinical Visualization Atlas (15 Charts)](22-Clinical-Data-Visualization-Atlas)
+
 **Security & Governance**
 - [13. Enterprise Healthcare Security](13-Enterprise-Healthcare-Security)
 - [14. PostgreSQL RLS Schema](14-PostgreSQL-RLS-Database-Schema)

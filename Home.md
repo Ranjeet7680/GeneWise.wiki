@@ -77,11 +77,22 @@ xychart-beta
 
 ---
 
-## 4. Platform Quick Links
+## 4. Medical Pipelines (PIP) & Visualization Atlas
 
-- [System Architecture](01-System-Architecture)
-- [Clinical Decision Support & Review Queue](02-Clinical-Decision-Support)
-- [Laboratory Intelligence Engine](03-Laboratory-Intelligence-Engine)
-- [Multilingual Voice AI Architecture](04-Multilingual-Voice-AI)
-- [Enterprise Healthcare Security & RLS](13-Enterprise-Healthcare-Security)
-- [Full-Stack Deployment Guide](17-Full-Stack-Deployment-Vercel-Render)
+MediPredict AI features standardized end-to-end clinical data pipelines and an extensive clinical visualization atlas:
+
+- **[Chapter 21: Medical Data Pipelines (10 PIP Architecture)](21-Medical-Data-Pipelines-PIP-Architecture)**: Comprehensive process flowcharts covering document parsing, multilingual voice streaming, ML training & provenance, IoT anti-replay ingress, clinical RAG, ReBAC zero-trust auth, HMAC audit logging, DPDP 2023 compliance, wearable arrhythmia detection, and CDS triage escalation.
+- **[Chapter 22: Clinical Data Visualization Atlas (15 Standard Charts)](22-Clinical-Data-Visualization-Atlas)**: 15 clinical visualization paradigms including Bar Charts (AUROC), Pie Charts (Triage), Line Charts (12-Mo Glycemic Trend), Area Charts (24-Hr BP Envelope), Scatter Plots (Age vs Ferritin HFE Clusters), Histograms (Glucose Distribution), Box Plots (Immunoglobulins), Grouped Bars (Trial Efficacy), Stacked Bars (Inpatient Admissions), Bubble Charts (Epidemiology), Heatmaps (Nocturnal Desaturations), Radar Charts (Model Evaluation), Doughnut Charts (DPDP Directives), Map Charts (India Regional Seroprevalence), and Candlestick Charts (24-Hr ABPM Movements).
+
+---
+
+## 5. Platform Quick Links
+
+- [01. System Architecture](01-System-Architecture)
+- [02. Clinical Decision Support & Review Queue](02-Clinical-Decision-Support)
+- [03. Laboratory Intelligence Engine](03-Laboratory-Intelligence-Engine)
+- [04. Multilingual Voice AI Architecture](04-Multilingual-Voice-AI)
+- [13. Enterprise Healthcare Security & RLS](13-Enterprise-Healthcare-Security)
+- [17. Full-Stack Deployment Guide](17-Full-Stack-Deployment-Vercel-Render)
+- [21. Medical Data Pipelines (10 PIP Architecture)](21-Medical-Data-Pipelines-PIP-Architecture)
+- [22. Clinical Data Visualization Atlas (15 Charts)](22-Clinical-Data-Visualization-Atlas)
