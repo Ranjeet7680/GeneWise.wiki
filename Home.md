@@ -1,5 +1,9 @@
 # Welcome to the MediPredict AI Intelligence Platform Wiki
 
+![MediPredict AI Header](assets/header.svg)
+
+<br/>
+
 ![MediPredict AI Architecture](assets/architecture-overview.svg)
 
 **MediPredict AI** is an enterprise-grade medical science, clinical artificial intelligence, and healthcare decision-support platform designed for patients, attending physicians, and clinical research teams.
