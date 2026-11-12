@@ -1,8 +1,8 @@
 # Chapter 22: Clinical Data Visualization Atlas
 
-The **MediPredict AI Clinical Data Visualization Atlas** provides healthcare professionals, bioinformaticians, and clinical auditors with a standardized visual taxonomy for clinical insights. Every chart adheres to clinical design guidelines: high-contrast telemetry, perceptual color-blind accessibility, clear reference intervals, and authentic biomedical metadata.
+The **GeneWise Clinical Data Visualization Atlas** provides healthcare professionals, bioinformaticians, and clinical auditors with a standardized visual taxonomy for clinical insights. Every chart adheres to clinical design guidelines: high-contrast telemetry, perceptual color-blind accessibility, clear reference intervals, and authentic biomedical metadata.
 
-This atlas implements the complete **15 Standard Clinical Visualization Paradigms** requested for the MediPredict AI platform.
+This atlas implements the complete **15 Standard Clinical Visualization Paradigms** requested for the GeneWise platform.
 
 ---
 
@@ -40,7 +40,7 @@ xychart-beta
 ```
 
 ### Performance Matrix
-| Condition | Baseline Logistic Reg | Standard XGBoost | LightGBM Tuned | MediPredict Ensemble (Stacked) |
+| Condition | Baseline Logistic Reg | Standard XGBoost | LightGBM Tuned | GeneWise Ensemble (Stacked) |
 |:---|:---:|:---:|:---:|:---:|
 | **Type-2 Diabetes** | 0.812 | 0.894 | 0.910 | **0.934** |
 | **Chronic Kidney (CKD)** | 0.785 | 0.862 | 0.887 | **0.912** |
@@ -219,7 +219,7 @@ xychart-beta
 ---
 
 ## 12. 🕸️ Radar Chart: Biomedical Multi-Metric Model Evaluation
-**Clinical Purpose:** Holistic multi-dimensional model governance evaluating seven orthogonal model validation criteria comparing MediPredict GB Ensemble against standard clinical baselines.
+**Clinical Purpose:** Holistic multi-dimensional model governance evaluating seven orthogonal model validation criteria comparing GeneWise GB Ensemble against standard clinical baselines.
 
 ![Biomedical Model Multi-Metric Evaluation Radar Chart](assets/chart-radar-model-eval.svg)
 
@@ -280,4 +280,4 @@ pie title DPDP Act 2023 Consent Directive Breakdown (N=48,200 Registered Data Pr
 
 ---
 
-*MediPredict AI Visualization Atlas • Meets ISO 13485, HL7 FHIR Observation, and W3C Accessibility Standards.*
+*GeneWise Visualization Atlas • Meets ISO 13485, HL7 FHIR Observation, and W3C Accessibility Standards.*

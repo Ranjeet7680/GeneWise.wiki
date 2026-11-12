@@ -1,6 +1,6 @@
 # 18. REST API Specification & OpenAPI Endpoints
 
-The MediPredict AI backend exposes a comprehensive RESTful API under the root prefix `/api/v1`. Interactive Swagger UI documentation is available locally at `/docs` and ReDoc at `/redoc`.
+The GeneWise backend exposes a comprehensive RESTful API under the root prefix `/api/v1`. Interactive Swagger UI documentation is available locally at `/docs` and ReDoc at `/redoc`.
 
 ---
 

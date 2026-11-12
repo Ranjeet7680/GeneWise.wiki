@@ -1,6 +1,6 @@
 # 16. DPDP Act 2023 & HIPAA Compliance Architecture
 
-MediPredict AI adheres strictly to the statutory requirements of India's **Digital Personal Data Protection (DPDP) Act 2023** and the United States **Health Insurance Portability and Accountability Act (HIPAA)**.
+GeneWise adheres strictly to the statutory requirements of India's **Digital Personal Data Protection (DPDP) Act 2023** and the United States **Health Insurance Portability and Accountability Act (HIPAA)**.
 
 ---
 
@@ -75,7 +75,7 @@ flowchart TD
 
 ## 3. Statutory Compliance Cross-Reference Matrix
 
-| Regulatory Provision | Statutory Requirement | MediPredict AI Implementation |
+| Regulatory Provision | Statutory Requirement | GeneWise Implementation |
 |---|---|---|
 | **DPDP Act 2023 Sec 6** | Notice & informed affirmative consent | Itemized consent manager (`user_consents` table) with withdrawal mechanisms |
 | **DPDP Act 2023 Sec 8(4)** | Implementation of technical safeguards | PostgreSQL Row-Level Security, AES-256 storage, TLS 1.3, sliding rate limiting |

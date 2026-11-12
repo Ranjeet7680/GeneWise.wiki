@@ -1,6 +1,6 @@
 # Chapter 21: Medical Data Pipelines (PIP) & Process Flow Architecture
 
-MediPredict AI employs a zero-trust, high-throughput, and clinically compliant distributed data pipeline architecture. This chapter documents the **10 Core Medical Pipelines (PIP-01 through PIP-10)** that orchestrate biomarker extraction, multilingual voice streaming, machine learning governance, medical IoT telemetry ingestion, and clinical decision support.
+GeneWise employs a zero-trust, high-throughput, and clinically compliant distributed data pipeline architecture. This chapter documents the **10 Core Medical Pipelines (PIP-01 through PIP-10)** that orchestrate biomarker extraction, multilingual voice streaming, machine learning governance, medical IoT telemetry ingestion, and clinical decision support.
 
 ---
 
@@ -54,7 +54,7 @@ flowchart TD
 
 ## PIP-02: Real-Time Multilingual Speech-to-Speech Voice Intelligence Pipeline
 
-PIP-02 powers MediPredict AI's real-time voice medical assistant. It supports duplex voice conversations across English, Hindi, Tamil, Telugu, Bengali, and Marathi, featuring sub-second latency, voice activity detection (VAD), interruption handling, and clinical safety filtering.
+PIP-02 powers GeneWise's real-time voice medical assistant. It supports duplex voice conversations across English, Hindi, Tamil, Telugu, Bengali, and Marathi, featuring sub-second latency, voice activity detection (VAD), interruption handling, and clinical safety filtering.
 
 ```mermaid
 flowchart LR
@@ -107,7 +107,7 @@ flowchart TD
     H -->|Yes| J["Generate SHAP Global & Local Feature Explanations"]
     J --> K["Compile Biomedical Model Card (IEEE 2801 Compliant)"]
     K --> L["Compute Cryptographic SHA-256 Model Weight Checksum"]
-    L --> M["Publish to MediPredict Model Registry & Staging Canary Container"]
+    L --> M["Publish to GeneWise Model Registry & Staging Canary Container"]
 ```
 
 ### Pipeline Execution Specifications
@@ -264,4 +264,4 @@ flowchart TD
 
 ---
 
-*MediPredict AI Architectural Blueprint • Certified LOINC, SNOMED CT, FHIR R4, and DPDP 2023 Compliant.*
+*GeneWise Architectural Blueprint • Certified LOINC, SNOMED CT, FHIR R4, and DPDP 2023 Compliant.*

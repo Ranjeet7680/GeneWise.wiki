@@ -1,6 +1,6 @@
 # 02. Clinical Decision Support & Physician Review Queue
 
-The **Clinical Decision Support (CDS)** module in MediPredict AI provides attending physicians, medical officers, and specialist consultants with a structured, verified workspace to review extracted laboratory measurements, evaluate acute abnormal thresholds, and record regulatory electronic sign-offs.
+The **Clinical Decision Support (CDS)** module in GeneWise provides attending physicians, medical officers, and specialist consultants with a structured, verified workspace to review extracted laboratory measurements, evaluate acute abnormal thresholds, and record regulatory electronic sign-offs.
 
 ---
 

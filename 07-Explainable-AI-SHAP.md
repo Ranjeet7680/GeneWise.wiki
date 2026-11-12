@@ -1,6 +1,6 @@
 # 07. Explainable AI & TreeSHAP Factor Decomposition
 
-Medical machine learning models must not operate as uninterpretable black boxes. MediPredict AI implements **TreeSHAP (SHapley Additive exPlanations)** to provide clinically intuitive, mathematically grounded attribution for every individual patient risk score.
+Medical machine learning models must not operate as uninterpretable black boxes. GeneWise implements **TreeSHAP (SHapley Additive exPlanations)** to provide clinically intuitive, mathematically grounded attribution for every individual patient risk score.
 
 ---
 

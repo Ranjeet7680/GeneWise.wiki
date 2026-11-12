@@ -1,6 +1,6 @@
 # 08. IoT Medical Sensors & Telemetry Gateway
 
-The **IoT Medical Sensors Gateway** connects physical and edge health devices—including bedside pulse oximeters, smart blood pressure monitors, continuous glucose monitors (CGM), and digital spirometers—to the central MediPredict AI intelligence pipeline via secure, anti-replay verified ingestion channels.
+The **IoT Medical Sensors Gateway** connects physical and edge health devices—including bedside pulse oximeters, smart blood pressure monitors, continuous glucose monitors (CGM), and digital spirometers—to the central GeneWise intelligence pipeline via secure, anti-replay verified ingestion channels.
 
 ---
 

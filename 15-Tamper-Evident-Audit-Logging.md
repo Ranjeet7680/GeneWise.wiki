@@ -1,6 +1,6 @@
 # 15. Tamper-Evident Cryptographic Audit Logging
 
-To comply with **HIPAA § 164.312(b)** (Audit Controls) and Section 8(4) of the **Digital Personal Data Protection (DPDP) Act 2023**, MediPredict AI enforces an **immutable, cryptographically signed audit ledger** that records every security-sensitive action across the platform.
+To comply with **HIPAA § 164.312(b)** (Audit Controls) and Section 8(4) of the **Digital Personal Data Protection (DPDP) Act 2023**, GeneWise enforces an **immutable, cryptographically signed audit ledger** that records every security-sensitive action across the platform.
 
 ---
 
@@ -63,7 +63,7 @@ sequenceDiagram
 
 ## 3. Core Implementation Snippet
 
-In [`backend/app/core/security.py`](file:///C:/Users/Victus/OneDrive/Desktop/Future%20Health%20Digital%20Innovation%20Challenge/medipredict-ai/backend/app/core/security.py):
+In [`backend/app/core/security.py`](https://github.com/Ranjeet7680/GeneWise/blob/main/backend/app/core/security.py):
 
 ```python
 import hmac

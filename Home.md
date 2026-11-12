@@ -1,12 +1,12 @@
-# Welcome to the MediPredict AI Intelligence Platform Wiki
+# Welcome to the GeneWise Genomic & Clinical Intelligence Platform Wiki
 
-![MediPredict AI Header](assets/header.svg)
+![GeneWise Header](assets/header.svg)
 
 <br/>
 
-![MediPredict AI Architecture](assets/architecture-overview.svg)
+![GeneWise Architecture](assets/architecture-overview.svg)
 
-**MediPredict AI** is an enterprise-grade medical science, clinical artificial intelligence, and healthcare decision-support platform designed for patients, attending physicians, and clinical research teams.
+**GeneWise** is an enterprise-grade medical science, clinical artificial intelligence, and healthcare decision-support platform designed for patients, attending physicians, and clinical research teams.
 
 The platform integrates:
 - **Clinical Decision Support (CDS)** with STAT triage prioritization and electronic physician sign-offs.
@@ -74,7 +74,7 @@ flowchart TD
 ```mermaid
 xychart-beta
     title "Model Benchmark Comparison (ROC-AUC Across Medical Validation Cohorts)"
-    x-axis ["Baseline Logistic", "Random Forest", "XGBoost", "MediPredict Celiac GB v1.0", "MediPredict Ensemble v2.0"]
+    x-axis ["Baseline Logistic", "Random Forest", "XGBoost", "GeneWise Celiac GB v1.0", "GeneWise Ensemble v2.0"]
     y-axis "AUROC Score" 0.70 --> 1.00
     bar [0.782, 0.864, 0.912, 0.941, 0.962]
 ```
@@ -83,7 +83,7 @@ xychart-beta
 
 ## 4. Medical Pipelines (PIP) & Visualization Atlas
 
-MediPredict AI features standardized end-to-end clinical data pipelines and an extensive clinical visualization atlas:
+GeneWise features standardized end-to-end clinical data pipelines and an extensive clinical visualization atlas:
 
 - **[Chapter 21: Medical Data Pipelines (10 PIP Architecture)](21-Medical-Data-Pipelines-PIP-Architecture)**: Comprehensive process flowcharts covering document parsing, multilingual voice streaming, ML training & provenance, IoT anti-replay ingress, clinical RAG, ReBAC zero-trust auth, HMAC audit logging, DPDP 2023 compliance, wearable arrhythmia detection, and CDS triage escalation.
 - **[Chapter 22: Clinical Data Visualization Atlas (15 Standard Charts)](22-Clinical-Data-Visualization-Atlas)**: 15 clinical visualization paradigms including Bar Charts (AUROC), Pie Charts (Triage), Line Charts (12-Mo Glycemic Trend), Area Charts (24-Hr BP Envelope), Scatter Plots (Age vs Ferritin HFE Clusters), Histograms (Glucose Distribution), Box Plots (Immunoglobulins), Grouped Bars (Trial Efficacy), Stacked Bars (Inpatient Admissions), Bubble Charts (Epidemiology), Heatmaps (Nocturnal Desaturations), Radar Charts (Model Evaluation), Doughnut Charts (DPDP Directives), Map Charts (India Regional Seroprevalence), and Candlestick Charts (24-Hr ABPM Movements).

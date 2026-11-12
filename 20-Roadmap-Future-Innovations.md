@@ -1,6 +1,6 @@
 # 20. Future Innovations & Clinical Validation Roadmap
 
-The long-term development of MediPredict AI encompasses real-world multi-center clinical trials, regulatory filings under **CDSCO** (India) and **FDA SaMD** (Software as a Medical Device), and privacy-preserving **Federated Learning**.
+The long-term development of GeneWise encompasses real-world multi-center clinical trials, regulatory filings under **CDSCO** (India) and **FDA SaMD** (Software as a Medical Device), and privacy-preserving **Federated Learning**.
 
 ---
 

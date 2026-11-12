@@ -1,6 +1,6 @@
 # 19. Automated Testing & Clinical Verification
 
-MediPredict AI maintains rigorous automated test suites across the Python FastAPI backend and the Next.js frontend, ensuring zero clinical regression, full security boundary enforcement, and uninterrupted API availability.
+GeneWise maintains rigorous automated test suites across the Python FastAPI backend and the Next.js frontend, ensuring zero clinical regression, full security boundary enforcement, and uninterrupted API availability.
 
 ---
 
@@ -9,7 +9,7 @@ MediPredict AI maintains rigorous automated test suites across the Python FastAP
 ```text
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-8.2.2, pluggy-1.6.0
-rootdir: medipredict-ai/backend
+rootdir: GeneWise/backend
 collected 36 items
 
 tests/test_agents_and_devices.py::test_device_lifecycle PASSED           [  2%]

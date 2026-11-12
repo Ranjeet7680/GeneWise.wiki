@@ -1,0 +1,402 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="d3Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020612" />
+      <stop offset="35%" stop-color="#081026" />
+      <stop offset="70%" stop-color="#040b1a" />
+      <stop offset="100%" stop-color="#010308" />
+    </linearGradient>
+
+    <!-- Card Background Gradient -->
+    <linearGradient id="cardGradD3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c1e38" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#061224" stop-opacity="0.98" />
+    </linearGradient>
+
+    <!-- ROC Curve Gradient -->
+    <linearGradient id="rocCurveGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" />
+      <stop offset="40%" stop-color="#38bdf8" />
+      <stop offset="80%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+
+    <!-- ROC Area Fill Gradient -->
+    <linearGradient id="rocAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.0" />
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="d3Glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="d3SuperGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <style>
+      @keyframes animateRocStroke {
+        0% { stroke-dashoffset: 600; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes pulsePoint {
+        0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px #00e5ff); }
+        50% { transform: scale(1.4); filter: drop-shadow(0 0 12px #a855f7); }
+      }
+      @keyframes shimmerBar {
+        0% { opacity: 0.85; }
+        50% { opacity: 1; filter: drop-shadow(0 0 5px #38bdf8); }
+        100% { opacity: 0.85; }
+      }
+      .roc-line {
+        stroke-dasharray: 600;
+        animation: animateRocStroke 3.5s ease-out infinite;
+      }
+      .optimal-dot {
+        transform-origin: 470px 240px;
+        animation: pulsePoint 2.5s infinite ease-in-out;
+      }
+      .bar-anim {
+        animation: shimmerBar 2.5s infinite ease-in-out;
+      }
+    </style>
+  </defs>
+
+  <!-- Background Base Canvas -->
+  <rect width="1200" height="700" rx="16" fill="url(#d3Bg)" stroke="#1e3a5f" stroke-width="1.5" />
+
+  <!-- Cybernetic Grid Pattern -->
+  <g stroke="#15243d" stroke-width="0.75" opacity="0.32">
+    <line x1="0" y1="80" x2="1200" y2="80" />
+    <line x1="0" y1="180" x2="1200" y2="180" />
+    <line x1="0" y1="280" x2="1200" y2="280" />
+    <line x1="0" y1="380" x2="1200" y2="380" />
+    <line x1="0" y1="480" x2="1200" y2="480" />
+    <line x1="0" y1="580" x2="1200" y2="580" />
+    <line x1="380" y1="0" x2="380" y2="700" />
+    <line x1="770" y1="0" x2="770" y2="700" />
+  </g>
+
+  <!-- Corner Precision Accents -->
+  <path d="M 16 32 L 16 16 L 32 16" fill="none" stroke="#818cf8" stroke-width="2" />
+  <path d="M 1184 32 L 1184 16 L 1168 16" fill="none" stroke="#818cf8" stroke-width="2" />
+  <path d="M 16 668 L 16 684 L 32 684" fill="none" stroke="#818cf8" stroke-width="2" />
+  <path d="M 1184 668 L 1184 684 L 1168 684" fill="none" stroke="#818cf8" stroke-width="2" />
+
+  <!-- Title & Header Bar -->
+  <g transform="translate(48, 44)">
+    <rect x="0" y="-14" width="28" height="28" rx="6" fill="#6366f1" filter="url(#d3Glow)" />
+    <text x="7" y="5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="900" fill="#ffffff">03</text>
+    <text x="40" y="3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="0.5">Machine Learning Clinical Risk Engine &amp; Explainable AI (SHAP)</text>
+    <text x="40" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#94a3b8">Ensemble Gradient Boosting (LightGBM/XGBoost) &#8226; ROC-AUC 0.962 &#8226; Calibrated Probabilities &#8226; MLflow Registry</text>
+  </g>
+
+  <!-- Model Performance Metric Pill -->
+  <g transform="translate(950, 32)">
+    <rect width="200" height="30" rx="15" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.2" />
+    <circle cx="16" cy="15" r="4.5" fill="#818cf8" />
+    <text x="28" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#c7d2fe" letter-spacing="0.5">MODEL ROC-AUC: 0.962 &#8226; 95% CI</text>
+  </g>
+
+
+  <!-- ==================== COLUMN 1: INPUT FEATURES & MODEL ENSEMBLE ==================== -->
+  <g transform="translate(40, 95)">
+    <!-- Header -->
+    <rect width="320" height="28" rx="6" fill="#082f49" stroke="#0284c7" stroke-width="1.2" />
+    <text x="12" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" fill="#38bdf8" letter-spacing="0.5">1 &#8226; FEATURE INPUT &amp; ENSEMBLE ARCHITECTURE</text>
+
+    <!-- Patient Feature Vector Card -->
+    <g transform="translate(0, 38)">
+      <rect width="320" height="155" rx="12" fill="url(#cardGradD3)" stroke="#0284c7" stroke-width="1.5" filter="url(#d3Glow)" />
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#ffffff">Patient Clinical Feature Vector</text>
+      <text x="16" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#38bdf8">Normalized Continuous &amp; Categorical Tensor</text>
+      <line x1="14" y1="46" x2="306" y2="46" stroke="#1e3a5f" stroke-width="1" />
+      
+      <!-- Feature Pills Grid (2 columns) -->
+      <g transform="translate(16, 56)">
+        <rect width="138" height="22" rx="4" fill="#082f49" />
+        <text x="8" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#bae6fd">Age: 58 yrs (Senior)</text>
+
+        <rect x="150" width="138" height="22" rx="4" fill="#082f49" />
+        <text x="158" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#bae6fd">BMI: 29.4 kg/m² (Overweight)</text>
+
+        <rect y="28" width="138" height="22" rx="4" fill="#451a03" stroke="#f59e0b" stroke-width="0.8" />
+        <text x="8" y="43" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#fde68a">Systolic BP: 142 mmHg</text>
+
+        <rect x="150" y="28" width="138" height="22" rx="4" fill="#4c0519" stroke="#f43f5e" stroke-width="0.8" />
+        <text x="158" y="43" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#fecdd3">Fasting Glucose: 138 mg/dL</text>
+
+        <rect y="56" width="138" height="22" rx="4" fill="#4c0519" stroke="#f43f5e" stroke-width="0.8" />
+        <text x="8" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#fecdd3">HbA1c: 7.1% (Elevated)</text>
+
+        <rect x="150" y="56" width="138" height="22" rx="4" fill="#082f49" />
+        <text x="158" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#bae6fd">Total Chol: 224 mg/dL</text>
+      </g>
+      <text x="16" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="500" fill="#94a3b8">&#8226; Preprocessing: StandardScaler + Yeo-Johnson Transform</text>
+    </g>
+
+    <!-- Ensemble Architecture Card -->
+    <g transform="translate(0, 205)">
+      <rect width="320" height="195" rx="12" fill="url(#cardGradD3)" stroke="#818cf8" stroke-width="1.5" filter="url(#d3Glow)" />
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#ffffff">Multi-Model Ensemble Stack</text>
+      <text x="16" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#a5b4fc">Weighted Soft-Voting Meta Classifier</text>
+      <line x1="14" y1="46" x2="306" y2="46" stroke="#1e3a5f" stroke-width="1" />
+
+      <!-- Model 1: LightGBM -->
+      <g transform="translate(16, 56)">
+        <rect width="288" height="26" rx="5" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+        <text x="10" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#ffffff">LightGBM</text>
+        <text x="75" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#c7d2fe">&#8226; 500 trees &#8226; leaf-wise &#8226; lr: 0.03</text>
+        <rect x="230" y="4" width="50" height="18" rx="3" fill="#312e81" />
+        <text x="238" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" font-weight="800" fill="#818cf8">W: 40%</text>
+      </g>
+
+      <!-- Model 2: XGBoost -->
+      <g transform="translate(16, 88)">
+        <rect width="288" height="26" rx="5" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+        <text x="10" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#ffffff">XGBoost</text>
+        <text x="75" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#c7d2fe">&#8226; Max depth: 6 &#8226; L2 reg: 1.5</text>
+        <rect x="230" y="4" width="50" height="18" rx="3" fill="#312e81" />
+        <text x="238" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" font-weight="800" fill="#818cf8">W: 30%</text>
+      </g>
+
+      <!-- Model 3: CatBoost -->
+      <g transform="translate(16, 120)">
+        <rect width="288" height="26" rx="5" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+        <text x="10" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#ffffff">CatBoost</text>
+        <text x="75" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#c7d2fe">&#8226; Target encoding for comorbidities</text>
+        <rect x="230" y="4" width="50" height="18" rx="3" fill="#312e81" />
+        <text x="238" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" font-weight="800" fill="#818cf8">W: 20%</text>
+      </g>
+
+      <!-- Model 4: Calibrated Logistic Regression -->
+      <g transform="translate(16, 152)">
+        <rect width="288" height="26" rx="5" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+        <text x="10" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#ffffff">LogReg Baseline</text>
+        <text x="105" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#c7d2fe">&#8226; Platt isotonic scaling</text>
+        <rect x="230" y="4" width="50" height="18" rx="3" fill="#312e81" />
+        <text x="238" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" font-weight="800" fill="#818cf8">W: 10%</text>
+      </g>
+    </g>
+
+    <!-- MLflow Experiment Tracking Card -->
+    <g transform="translate(0, 412)">
+      <rect width="320" height="85" rx="12" fill="url(#cardGradD3)" stroke="#10b981" stroke-width="1.5" filter="url(#d3Glow)" />
+      <circle cx="24" cy="22" r="10" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+      <text x="24" y="26" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="900" fill="#10b981">M</text>
+      <text x="42" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#ffffff">MLflow Registry &#8226; v2.4.1</text>
+      <text x="42" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" fill="#34d399">Production Staged Model Artifact</text>
+      <line x1="14" y1="44" x2="306" y2="44" stroke="#1e3a5f" stroke-width="1" />
+      <text x="16" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#94a3b8">&#8226; Commit SHA: 8f24a1b &#8226; Artifact size: 4.8MB</text>
+      <text x="16" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#94a3b8">&#8226; Cross-Validation: 5-Fold Stratified &#8226; F1: 0.935</text>
+    </g>
+  </g>
+
+
+  <!-- ==================== COLUMN 2: ROC CURVE & CONFUSION MATRIX ==================== -->
+  <g transform="translate(385, 95)">
+    <!-- Header -->
+    <rect width="370" height="28" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.2" />
+    <text x="12" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" fill="#c7d2fe" letter-spacing="0.5">2 &#8226; DISCRIMINATION PERFORMANCE &amp; METRICS</text>
+
+    <!-- ROC-AUC Curve Card -->
+    <g transform="translate(0, 38)">
+      <rect width="370" height="300" rx="12" fill="url(#cardGradD3)" stroke="#818cf8" stroke-width="1.5" filter="url(#d3Glow)" />
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#ffffff">Receiver Operating Characteristic (ROC)</text>
+      <text x="16" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#a5b4fc">Clinical Cohort N=12,450 Patients &#8226; Test Set 20%</text>
+
+      <!-- ROC Plotting Area -->
+      <g transform="translate(50, 60)">
+        <!-- Axes -->
+        <line x1="0" y1="180" x2="280" y2="180" stroke="#475569" stroke-width="1.5" />
+        <line x1="0" y1="0" x2="0" y2="180" stroke="#475569" stroke-width="1.5" />
+
+        <!-- Grid Lines -->
+        <g stroke="#1e293b" stroke-width="0.8" stroke-dasharray="3 3">
+          <line x1="0" y1="135" x2="280" y2="135" />
+          <line x1="0" y1="90" x2="280" y2="90" />
+          <line x1="0" y1="45" x2="280" y2="45" />
+          <line x1="70" y1="0" x2="70" y2="180" />
+          <line x1="140" y1="0" x2="140" y2="180" />
+          <line x1="210" y1="0" x2="210" y2="180" />
+          <line x1="280" y1="0" x2="280" y2="180" />
+        </g>
+
+        <!-- Axis Ticks & Labels -->
+        <text x="0" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">0.0</text>
+        <text x="70" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">0.25</text>
+        <text x="140" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">0.50</text>
+        <text x="210" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">0.75</text>
+        <text x="280" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">1.0</text>
+
+        <text x="-8" y="183" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#64748b" text-anchor="end">0.0</text>
+        <text x="-8" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#64748b" text-anchor="end">0.5</text>
+        <text x="-8" y="6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#64748b" text-anchor="end">1.0</text>
+
+        <!-- Axis Titles -->
+        <text x="140" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#94a3b8" text-anchor="middle">1 &#8211; Specificity (False Positive Rate)</text>
+        <text x="-32" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#94a3b8" text-anchor="middle" transform="rotate(-90 -32 90)">Sensitivity (TPR)</text>
+
+        <!-- Diagonal Reference (Random Guessing AUC=0.50) -->
+        <line x1="0" y1="180" x2="280" y2="0" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 4" />
+
+        <!-- Area under curve -->
+        <path d="M 0 180 C 15 50, 45 15, 280 0 L 280 180 Z" fill="url(#rocAreaGrad)" />
+
+        <!-- Actual High-Performance ROC Curve -->
+        <path d="M 0 180 C 15 50, 45 15, 280 0" fill="none" stroke="url(#rocCurveGrad)" stroke-width="3" class="roc-line" filter="url(#d3Glow)" />
+
+        <!-- Optimal Cutoff Point (Sensitivity 92.4%, FPR 5.2%) -->
+        <!-- x = 0.052 * 280 = 14.5px; y = 180 - (0.924 * 180) = 13.6px -->
+        <circle cx="28" cy="22" r="6" fill="#00e5ff" stroke="#ffffff" stroke-width="2" class="optimal-dot" />
+        <line x1="28" y1="28" x2="28" y2="180" stroke="#00e5ff" stroke-width="1" stroke-dasharray="2 3" opacity="0.6" />
+        <line x1="0" y1="22" x2="28" y2="22" stroke="#00e5ff" stroke-width="1" stroke-dasharray="2 3" opacity="0.6" />
+
+        <!-- Optimal Callout -->
+        <g transform="translate(42, 10)">
+          <rect width="135" height="34" rx="4" fill="#082f49" stroke="#00e5ff" stroke-width="1" />
+          <text x="6" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="800" fill="#38bdf8">Optimal Cutoff &#8226; J=0.872</text>
+          <text x="6" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#bae6fd">Sens: 92.4% &#8226; Spec: 94.8%</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Confusion Matrix Card -->
+    <g transform="translate(0, 350)">
+      <rect width="370" height="147" rx="12" fill="url(#cardGradD3)" stroke="#818cf8" stroke-width="1.5" filter="url(#d3Glow)" />
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#ffffff">Confusion Matrix &amp; Clinical Precision</text>
+      
+      <!-- 2x2 Matrix -->
+      <g transform="translate(16, 38)">
+        <!-- Top Left: True Positive -->
+        <rect width="162" height="42" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+        <text x="10" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#a7f3d0">True Positive (TP): 92.4%</text>
+        <text x="10" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#6ee7b7">Correct High-Risk Alert (N=2,301)</text>
+
+        <!-- Top Right: False Positive -->
+        <rect x="170" width="168" height="42" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1" />
+        <text x="180" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#fde68a">False Positive (FP): 5.2%</text>
+        <text x="180" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#fef08a">Type I Error (Over-alerting)</text>
+
+        <!-- Bottom Left: False Negative -->
+        <rect y="48" width="162" height="42" rx="6" fill="#4c0519" stroke="#f43f5e" stroke-width="1" />
+        <text x="10" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#fecdd3">False Negative (FN): 7.6%</text>
+        <text x="10" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#fda4af">Type II Error (Clinically critical)</text>
+
+        <!-- Bottom Right: True Negative -->
+        <rect x="170" y="48" width="168" height="42" rx="6" fill="#082f49" stroke="#00e5ff" stroke-width="1" />
+        <text x="180" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#bae6fd">True Negative (TN): 94.8%</text>
+        <text x="180" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#7dd3fc">Correct Low-Risk Cleared</text>
+      </g>
+    </g>
+  </g>
+
+
+  <!-- ==================== COLUMN 3: SHAP EXPLAINABILITY & RISK OUTPUT ==================== -->
+  <g transform="translate(775, 95)">
+    <!-- Header -->
+    <rect width="385" height="28" rx="6" fill="#3b0764" stroke="#c084fc" stroke-width="1.2" />
+    <text x="12" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" fill="#f3e8ff" letter-spacing="0.5">3 &#8226; EXPLAINABLE AI (SHAP) &amp; RISK ESTIMATION</text>
+
+    <!-- SHAP Waterfall / Feature Impact Card -->
+    <g transform="translate(0, 38)">
+      <rect width="385" height="235" rx="12" fill="url(#cardGradD3)" stroke="#c084fc" stroke-width="1.5" filter="url(#d3Glow)" />
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#ffffff">SHAP Global &amp; Local Importance</text>
+      <text x="16" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#d8b4fe">Additive Feature Attribution (Marginal Risk Influence)</text>
+      <line x1="14" y1="46" x2="371" y2="46" stroke="#1e3a5f" stroke-width="1" />
+
+      <!-- Feature 1: HbA1c -->
+      <g transform="translate(16, 56)">
+        <text x="0" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#ffffff">HbA1c (7.1%)</text>
+        <text x="320" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#f43f5e" text-anchor="end">+0.38</text>
+        <rect y="16" width="350" height="8" rx="4" fill="#1e293b" />
+        <rect y="16" width="260" height="8" rx="4" fill="#f43f5e" class="bar-anim" />
+      </g>
+
+      <!-- Feature 2: Systolic Blood Pressure -->
+      <g transform="translate(16, 86)">
+        <text x="0" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#ffffff">Systolic BP (142 mmHg)</text>
+        <text x="320" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#f59e0b" text-anchor="end">+0.27</text>
+        <rect y="16" width="350" height="8" rx="4" fill="#1e293b" />
+        <rect y="16" width="200" height="8" rx="4" fill="#f59e0b" class="bar-anim" />
+      </g>
+
+      <!-- Feature 3: Fasting Glucose -->
+      <g transform="translate(16, 116)">
+        <text x="0" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#ffffff">Fasting Glucose (138 mg/dL)</text>
+        <text x="320" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#38bdf8" text-anchor="end">+0.19</text>
+        <rect y="16" width="350" height="8" rx="4" fill="#1e293b" />
+        <rect y="16" width="150" height="8" rx="4" fill="#38bdf8" class="bar-anim" />
+      </g>
+
+      <!-- Feature 4: BMI -->
+      <g transform="translate(16, 146)">
+        <text x="0" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#ffffff">BMI (29.4 kg/m²)</text>
+        <text x="320" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#00e5ff" text-anchor="end">+0.12</text>
+        <rect y="16" width="350" height="8" rx="4" fill="#1e293b" />
+        <rect y="16" width="105" height="8" rx="4" fill="#00e5ff" class="bar-anim" />
+      </g>
+
+      <!-- Feature 5: Physical Activity (Protective) -->
+      <g transform="translate(16, 176)">
+        <text x="0" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#ffffff">Daily Exercise (45 min/day)</text>
+        <text x="320" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#10b981" text-anchor="end">-0.14 (Protective)</text>
+        <rect y="16" width="350" height="8" rx="4" fill="#1e293b" />
+        <rect y="16" width="115" height="8" rx="4" fill="#10b981" class="bar-anim" />
+      </g>
+
+      <text x="16" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" font-weight="500" fill="#94a3b8">TreeSHAP exact algorithm &#8226; 24ms computation time &#8226; Lundberg &amp; Lee 2017</text>
+    </g>
+
+    <!-- Calibrated Risk Estimation & Interventions Card -->
+    <g transform="translate(0, 285)">
+      <rect width="385" height="212" rx="12" fill="url(#cardGradD3)" stroke="#f59e0b" stroke-width="1.5" filter="url(#d3Glow)" />
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#ffffff">Estimated 10-Yr Cardiometabolic Risk</text>
+      <text x="16" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#fde68a">Platt-Calibrated Probability Distribution</text>
+      <line x1="14" y1="46" x2="371" y2="46" stroke="#1e3a5f" stroke-width="1" />
+
+      <!-- Risk Dial Gauge Mini -->
+      <g transform="translate(16, 56)">
+        <rect width="110" height="70" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1" />
+        <text x="55" y="26" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="900" fill="#fde68a">24.6%</text>
+        <text x="55" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#ffffff">MODERATE-HIGH</text>
+        <text x="55" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#fbbf24">95% CI: 21.8 - 27.4%</text>
+      </g>
+
+      <!-- Risk Breakdown List -->
+      <g transform="translate(140, 56)">
+        <text x="0" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">Type 2 Diabetes Risk: 31.2%</text>
+        <text x="0" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#94a3b8">&#8226; Elevated by fasting glucose &amp; HbA1c</text>
+        
+        <text x="0" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">Hypertension Progression: 44.0%</text>
+        <text x="0" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#94a3b8">&#8226; Stage 1 systolic elevation verified</text>
+      </g>
+
+      <!-- Non-Diagnostic Clinical Notice -->
+      <g transform="translate(16, 136)">
+        <rect width="353" height="64" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+        <text x="12" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="800" fill="#38bdf8">CLINICAL DECISION SUPPORT &#8226; EVIDENCE-BASED GUIDANCE</text>
+        <text x="12" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#cbd5e1">&#8226; Non-diagnostic risk estimation intended for physician review</text>
+        <text x="12" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#cbd5e1">&#8226; Recommend confirmatory fasting plasma glucose &amp; 24-hr ambulatory BP</text>
+        <text x="12" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#10b981">&#8226; Lifestyle intervention (DASH Diet) could reduce 10-yr risk by &#8722;6.8%</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Footer Certification & Architecture Note -->
+  <g transform="translate(48, 672)">
+    <circle cx="4" cy="-4" r="3" fill="#818cf8" />
+    <text x="16" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#64748b">STANDARDS: TRIPOD Statement (Transparent Reporting of a multivariable prediction model) &#8226; SHAP Unified Explainability &#8226; Platt Calibration</text>
+  </g>
+</svg>

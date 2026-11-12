@@ -2,7 +2,7 @@
 
 ![Enterprise Healthcare Security](assets/security-shield.svg)
 
-MediPredict AI implements a defense-in-depth security framework compliant with the **Digital Personal Data Protection (DPDP) Act 2023** (India) and **HIPAA Security Rule** (45 CFR § 164.312).
+GeneWise implements a defense-in-depth security framework compliant with the **Digital Personal Data Protection (DPDP) Act 2023** (India) and **HIPAA Security Rule** (45 CFR § 164.312).
 
 ---
 

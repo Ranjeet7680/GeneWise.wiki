@@ -1,6 +1,6 @@
 # 01. System Architecture & Component Blueprint
 
-MediPredict AI follows a modern, decoupled healthcare micro-architecture designed for fault-tolerant clinical decision support, low-latency voice telemetry, and strict regulatory segregation of Protected Health Information (PHI).
+GeneWise follows a modern, decoupled healthcare micro-architecture designed for fault-tolerant clinical decision support, low-latency voice telemetry, and strict regulatory segregation of Protected Health Information (PHI).
 
 ---
 

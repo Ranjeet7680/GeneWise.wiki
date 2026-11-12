@@ -1,4 +1,4 @@
-### [MediPredict AI Wiki](Home)
+### [GeneWise Wiki](Home)
 
 **Platform Overview**
 - [Home](Home)
@@ -37,4 +37,4 @@
 
 ---
 - [Live Web App](https://medipredict-k2upabmcy-ranjeet7680s-projects.vercel.app)
-- [GitHub Repository](https://github.com/Ranjeet7680/MEDIPREDICT-AI-ADVANCED-MEDICAL-INTELLIGENCE-PLATFORM)
+- [GitHub Repository](https://github.com/Ranjeet7680/GeneWise)

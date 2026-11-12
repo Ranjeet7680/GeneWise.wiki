@@ -1,6 +1,6 @@
 # 17. Full-Stack Deployment Architecture (Vercel & Render)
 
-MediPredict AI is architected for zero-downtime, scalable hybrid cloud deployment with the Next.js frontend hosted on **Vercel** and the FastAPI Python core hosted on **Render** (or **Railway** / **Google Cloud Run**), backed by **PostgreSQL** on **Supabase**.
+GeneWise is architected for zero-downtime, scalable hybrid cloud deployment with the Next.js frontend hosted on **Vercel** and the FastAPI Python core hosted on **Render** (or **Railway** / **Google Cloud Run**), backed by **PostgreSQL** on **Supabase**.
 
 ---
 

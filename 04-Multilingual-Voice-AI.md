@@ -2,7 +2,7 @@
 
 ![Multilingual Voice AI](assets/voice-ai-pipeline.svg)
 
-MediPredict AI features a **ChatGPT-style, real-time voice-to-voice assistant** engineered specifically for the multilingual healthcare landscape of India. It natively supports **13 Indian languages** alongside code-mixed dialects (such as **Hinglish**, **Tanglish**, and **Benglish**).
+GeneWise features a **ChatGPT-style, real-time voice-to-voice assistant** engineered specifically for the multilingual healthcare landscape of India. It natively supports **13 Indian languages** alongside code-mixed dialects (such as **Hinglish**, **Tanglish**, and **Benglish**).
 
 ---
 
