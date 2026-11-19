@@ -85,3 +85,42 @@ flowchart TD
 | **HIPAA 45 CFR § 164.312(b)** | Audit Controls | Immutable append-only audit ledger with HMAC-SHA256 checksums |
 | **HIPAA 45 CFR § 164.312(c)** | Integrity & Non-Repudiation | Document magic-byte inspection, tamper-evident audit verification API |
 | **HIPAA 45 CFR § 164.312(e)** | Transmission Security | Enforced HTTPS, HSTS (`max-age=31536000`), secure WebSockets |
+
+---
+
+## 4. Genomic & Family Health Data Privacy Governance
+
+Due to the heightened sensitivity of genomic variants, pedigree lineages, and carrier status information, MediPredict AI establishes dedicated statutory safeguards:
+
+```mermaid
+flowchart LR
+    A["Patient Family History & Genomic Profile"] --> B{"Granular DPDP Switches"}
+    B -->|Family Tree Persistence| C["family_groups & members"]
+    B -->|Carrier Status Caching| D["genetic_test_records"]
+    B -->|Specialist Referral Dispatch| E{"Mandatory Affirmative Checkbox<br/>(data_sharing_consent=True)"}
+    E -->|Consent Checked| F["Secure Transfer to Counselor"]
+    E -->|Consent Missing| G["400 Bad Request Rejection"]
+```
+
+1. **Granular Consent Configuration**:
+   - `consent_family_history`: Controls storage and multi-generational relationship graphing.
+   - `consent_genetic_data`: Controls persistence of diagnostic test results and variant interpretations.
+   - `consent_partner_linking`: Dictates whether reproductive partner data can be combined for preconception screening.
+   - `consent_research_sharing`: Opt-in only for anonymized clinical genetics research registries.
+2. **Specialist Referral Consent Gate**:
+   - Transmitting family history or carrier summaries to an external certified genetic counsellor requires a dedicated, non-preselected affirmative consent checkbox.
+   - Requests omitting `data_sharing_consent: true` are blocked at both client and server boundaries.
+3. **Cryptographic Genetic Data Portability**:
+   - One-click export bundles family members, conditions, tests, observations, and referrals into a structured, machine-readable JSON archive.
+4. **Confirmation-Guarded Hard Erasure**:
+   - Purging sensitive family health history requires typing the exact confirmation phrase `CONFIRM_PURGE_ALL_DATA`, permanently removing all 14 related tables for that tenant.
+
+---
+
+## 5. Security Incident Response & Statutory Breach Disclosures
+
+In compliance with India CERT-In cybersecurity directives and DPDP Act 2023 Section 8(6), MediPredict AI adheres to a formal Incident Response Plan documented in `docs/SECURITY_INCIDENT_RESPONSE.md`:
+
+- **CERT-In 6-Hour Disclosure:** Critical security incidents (data breaches, unauthorized administrative access, cryptographic integrity failures) must be reported to the Indian Computer Emergency Response Team (CERT-In) within 6 hours of confirmation.
+- **DPDP Act 72-Hour Notification:** Affected Data Principals and the Data Protection Board of India must be notified within 72 hours of any breach compromising personal or health data.
+- **Continuous Disaster Recovery:** As documented in `docs/BACKUP_AND_DISASTER_RECOVERY.md`, automated WAL archiving, daily cryptographic snapshots, and failover workflows target a **Recovery Time Objective (RTO) < 1 hour** and **Recovery Point Objective (RPO) < 15 minutes**.

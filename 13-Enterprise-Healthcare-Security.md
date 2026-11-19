@@ -92,3 +92,61 @@ def validate_uploaded_document(file_bytes: bytes, filename: str) -> None:
 
 - **Public Static Upload Directory Removed**: `app.mount("/uploads", ...)` was permanently eliminated.
 - **Authenticated Download Controller**: File downloads require calling `GET /api/v1/reports/{id}/download` with active JWT and care relationship verification.
+
+---
+
+## 5. Security Architecture v2.0: Two-Factor Authentication (RFC 6238 TOTP)
+
+MediPredict AI implements RFC 6238 standard Time-based One-Time Passwords with SHA-1 HMAC, 30s step intervals, and zero external runtime dependencies (`app/core/mfa.py`):
+
+1. **Enrollment (`POST /api/v1/auth/mfa/enroll`):** Generates a 160-bit cryptographically secure raw secret (32-character base32), 8 single-use alphanumeric backup recovery codes, and standard `otpauth://totp/MediPredict:...` provisioning URI compatible with Google Authenticator, Microsoft Authenticator, and 1Password.
+2. **Activation (`POST /api/v1/auth/mfa/verify`):** User submits a 6-digit TOTP code; upon verification against the unconfirmed secret, `users.mfa_enabled` is set to `true` and the factor is persisted to `mfa_factors`.
+3. **Login Gating (`POST /api/v1/auth/login`):** If a user has `mfa_enabled = true`, login does not return an access token; it returns `{ mfa_required: true, mfa_token: "..." }`. The client must complete the challenge at `POST /api/v1/auth/mfa/authenticate` using a live TOTP code or backup code.
+4. **Brute-Force Lockout Defense:** After 5 consecutive failed authentication attempts, the user is locked out for 15 minutes (`users.locked_until`), and a `high` severity threat record is logged to `suspicious_activities`.
+
+---
+
+## 6. Private Supabase Storage with Short-Lived Signed URLs
+
+Healthcare documents, raw genomic variant VCFs, and patient voice audio are stored in private Supabase Storage buckets:
+- `medical-reports` (PDF laboratory diagnostic panels)
+- `genetic-records` (pedigree exports, VCF variant records)
+- `clinical-scans` (imaging, endoscopy, ultrasound)
+- `voice-notes` (multilingual audio consultations)
+
+Public access is blocked at the bucket level. Access is granted only via `GET /api/v1/reports/{id}/signed-url`:
+1. Verifies caller is either the record owner or an attending clinician with an active care relationship.
+2. Performs anti-traversal path sanitization (`../` stripped).
+3. Generates short-lived signed URLs with an HMAC-SHA256 signature and 300-second (5-minute) TTL (`?token=...&expiresIn=300`).
+
+---
+
+## 7. AI Orchestration Security & Clinical Guardrails
+
+Autonomous clinical AI agents and RAG pipelines are shielded by `AIGuardrailService`:
+
+```python
+# 1. Prompt Injection & Adversarial Jailbreak Heuristics
+is_emergency, emergency_msg, injection_alert = AIGuardrailService.sanitize_and_inspect_prompt(
+    prompt=msg_in.content,
+    user_id=current_user.id,
+    db=db,
+)
+
+# 2. Strict Tool Allowlist Enforcement
+AIGuardrailService.validate_tool_call(tool_name="pubmed_literature_search", user_id=current_user.id, db=db)
+
+# 3. Affirmative Consent Guard
+has_consent = AIGuardrailService.check_medical_data_access_consent(current_user.id, db)
+```
+
+- **Emergency Symptom Interception:** Immediately detects acute cardiac, stroke, and suicidal ideation symptoms, redirecting users to 112/911/999 before LLM dispatch.
+- **Affirmative Consent:** AI agent analysis of medical records requires an active `ai_data_analysis` record in `user_consents`.
+
+---
+
+## 8. Tamper-Evident Audit Ledger & Verification
+
+Every critical clinical and security event computes an HMAC-SHA256 signature chain across payload parameters (`user_id|action|resource_type|resource_id|outcome|ip_address|timestamp`). 
+- Database trigger `trg_audit_immutable` rejects any `UPDATE` or `DELETE` statement against `audit_events`.
+- Attending security officers and compliance auditors verify ledger integrity in real-time via `GET /api/v1/admin/security/audit-verification`.

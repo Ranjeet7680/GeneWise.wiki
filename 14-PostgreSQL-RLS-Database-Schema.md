@@ -1,6 +1,6 @@
 # 14. PostgreSQL Row-Level Security (RLS) Database Schema
 
-The database architecture is designed with **zero-trust data isolation**. All 20+ tables have PostgreSQL **Row-Level Security (RLS)** strictly enabled and enforced (`ALTER TABLE ... FORCE ROW LEVEL SECURITY`), guaranteeing that database queries executed under application roles can never bleed across tenant or patient boundaries.
+The database architecture is designed with **zero-trust data isolation**. All 28+ tables have PostgreSQL **Row-Level Security (RLS)** strictly enabled and enforced (`ALTER TABLE ... FORCE ROW LEVEL SECURITY`), guaranteeing that database queries executed under application roles can never bleed across tenant or patient boundaries.
 
 ---
 
@@ -23,8 +23,15 @@ erDiagram
     USERS ||--o{ DATA_EXPORT_REQUESTS : "requests"
     USERS ||--o{ DATA_DELETION_REQUESTS : "initiates"
     USERS ||--o{ AUDIT_EVENTS : "triggers"
-    DISEASES ||--o{ RESEARCH_REFERENCES : "cites"
-    GENETIC_ASSOCIATIONS ||--o{ DISEASES : "links_to"
+    USERS ||--o{ FAMILY_GROUPS : "owns"
+    FAMILY_GROUPS ||--o{ FAMILY_MEMBERS : "contains"
+    FAMILY_MEMBERS ||--o{ FAMILY_HEALTH_CONDITIONS : "diagnosed_with"
+    FAMILY_MEMBERS ||--o{ GENETIC_TEST_RECORDS : "underwent"
+    GENETIC_TEST_RECORDS ||--o{ GENETIC_VARIANTS : "identifies"
+    USERS ||--o{ PRECONCEPTION_PLANS : "maintains"
+    USERS ||--o{ GENETIC_RISK_SUMMARIES : "generates"
+    USERS ||--o{ SPECIALIST_REFERRALS : "submits"
+    USERS ||--o{ GENETIC_DATA_CONSENTS : "configures"
 ```
 
 ---
@@ -57,6 +64,9 @@ flowchart TD
 | Table Name | Entity Description | Primary RLS Policy Rule | Append-Only Constraint |
 |---|---|---|---|
 | `users` | User accounts, profiles, credentials, and roles | `auth.uid() = id` (Users view own profile; admin views all) | No |
+| `mfa_factors` | RFC 6238 TOTP secrets, backup recovery codes, and factor status | `auth.uid() = user_id` (Private to user; admin/service_role managed) | No |
+| `user_sessions` | Active device sessions, IP address, user agent, revocation state | `auth.uid() = user_id` | No |
+| `suspicious_activities` | Automated threat monitor logs (lockouts, injections, violations) | Admin only: `EXISTS (SELECT 1 FROM users WHERE id = auth.uid() AND role = 'admin')` | **YES** |
 | `clinician_patient_relationships` | Active medical care relationships for ReBAC | `auth.uid() = clinician_id OR auth.uid() = patient_id` | No |
 | `medical_reports` | Extracted lab report documents and AI summaries | `auth.uid() = patient_id OR has_active_care_relationship()` | No |
 | `laboratory_measurements` | Individual parsed biomarker values and reference ranges | Inherits access through parent `medical_reports` table | No |
@@ -70,3 +80,17 @@ flowchart TD
 | `data_export_requests` | GDPR Art 20 / DPDP Sec 11 data portability logs | `auth.uid() = user_id` | No |
 | `data_deletion_requests` | DPDP Sec 12 Right to Erasure tracking logs | `auth.uid() = user_id` | No |
 | `audit_events` | Regulatory immutable audit log with HMAC checksums | **Append-Only**: `INSERT` allowed; `UPDATE` and `DELETE` strictly prohibited | **YES** |
+| `family_groups` | 3-generation pedigree roots | `auth.uid() = user_id` | No |
+| `family_members` | Pedigree member nodes | `EXISTS (SELECT 1 FROM family_groups WHERE id = family_group_id AND user_id = auth.uid())` | No |
+| `family_relationships` | Directed kinship edges (parent, child, spouse) | Inherits access through parent `family_members` | No |
+| `family_health_conditions` | Documented hereditary/medical conditions | Inherits access through parent `family_members` | No |
+| `genetic_test_records` | Clinical genetic testing history | Inherits access through parent `family_members` | No |
+| `genetic_variants` | Documented polymorphisms (rsID, ACMG tier) | Inherits access through parent `genetic_test_records` | No |
+| `inheritance_observations` | Algorithmic pattern observations | `EXISTS (SELECT 1 FROM family_groups WHERE id = family_group_id AND user_id = auth.uid())` | No |
+| `carrier_screening_information` | Educational carrier condition knowledge base | Read-only public reference catalog | No |
+| `preconception_plans` | Clinical readiness checklists and teratogen audits | `auth.uid() = user_id` | No |
+| `genetic_risk_summaries` | 7-point structured risk assessment reports | `auth.uid() = user_id` | No |
+| `genetic_evidence_sources` | Literature citations (PMID, OMIM, ACOG) | Read-only reference catalog | No |
+| `genetic_counsellors` | Directory of certified genetics counselors | Read-only directory; admin management | No |
+| `specialist_referrals` | Patient consultation requests | `auth.uid() = user_id OR auth.uid() = specialist_id` | No |
+| `genetic_data_consents` | DPDP Act 2023 granular genetic consent toggles | `auth.uid() = user_id` | No |

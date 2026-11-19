@@ -11,12 +11,14 @@
 - [05. Medical Evidence RAG](05-AI-Medical-RAG-Framework)
 - [06. ML Research Laboratory](06-Machine-Learning-Laboratory)
 - [07. Explainable AI & SHAP](07-Explainable-AI-SHAP)
+- [23. Explainable Healthcare AI & Evaluation Suite](23-Explainable-Healthcare-AI-Intelligence-Engine)
+- [24. Advanced AI Medical Assistant & Symptom Checker](24-Advanced-AI-Medical-Assistant-Symptom-Checker-Intelligence)
 
 **Sensors & Medical Data**
 - [08. IoT Medical Sensors Gateway](08-IoT-Medical-Sensors-Gateway)
 - [09. Wearable Synchronization](09-Wearable-Device-Synchronization)
 - [10. Disease Research Explorer](10-Disease-Research-Explorer)
-- [11. Genetics & Genomics Intelligence](11-Genetics-Genomics-Intelligence)
+- [11. Family Health & Genetics](11-Genetics-Genomics-Intelligence)
 - [12. Personal Health Records Vault](12-Personal-Health-Records-Vault)
 
 **Pipelines & Visualizations**

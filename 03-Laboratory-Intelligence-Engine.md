@@ -69,17 +69,25 @@ xychart-beta
 
 ---
 
-## 4. Confidence Score Metric Formula
+## 5. Biomarker Verification & Correction Audit Trail
 
-Every extracted measurement generates an algorithmic confidence metric \(C \in [0.0, 1.0]\) computed by:
+When laboratory reports are parsed, the system records immutable provenance for each biomarker:
+- **`original_value` & `original_unit`**: Preserves the exact machine-extracted OCR result regardless of subsequent clinician corrections.
+- **`previous_value` & `change_pct` ($\Delta\%$)**: Automatically looked up against patient's prior laboratory records in PostgreSQL. Velocity deltas are calculated as:
+  $$\Delta\% = \frac{\text{Value}_{\text{current}} - \text{Value}_{\text{previous}}}{\text{Value}_{\text{previous}}} \times 100\%$$
+- **Verification States**: `pending`, `verified`, `corrected`, `uncertain`, and `rejected`.
+- **Audit Trail**: Every modification captures `verified_by`, `verified_at` (UTC ISO-8601), and optional clinical calibration notes.
 
-\[
-C = w_1 \cdot M_{\text{name}} + w_2 \cdot M_{\text{value}} + w_3 \cdot M_{\text{unit}} + w_4 \cdot M_{\text{range}}
-\]
+---
 
-Where:
-- \(M_{\text{name}}\): Similarity score against curated biomedical LOINC / SNOMED dictionary.
-- \(M_{\text{value}}\): Regular expression float validation and sanity bound check.
-- \(M_{\text{unit}}\): Recognized metric unit present in standard UCUM dictionary.
-- \(M_{\text{range}}\): Valid numerical interval parsed with high and low bounds.
-- Weights: \(w_1 = 0.35, w_2 = 0.35, w_3 = 0.15, w_4 = 0.15\).
+## 6. Longitudinal Trajectory & Clinical Guideline Grounding
+
+The engine provides multi-interval longitudinal trajectory visualization (30D, 3M, 6M, 12M, ALL) with:
+1. **Shaded Physiological Reference Intervals**: Target zones visually bounded by `reference_low` and `reference_high`.
+2. **Velocity Badges**: Trend indicators showing increasing, decreasing, or stable trajectories.
+3. **Grounded Medical Evidence Sources**:
+   - **ACG 2023 Guidelines** (PMID: 36637387): Celiac Disease Serology & Endoscopic Duodenal Biopsy protocols.
+   - **ADA 2024 Standards** (PMID: 38078580): Glycemic thresholds for prediabetes and diabetes.
+   - **AHA/ACC 2019 Guidelines** (PMID: 30423393): Primary and secondary lipid prevention thresholds.
+   - **KDIGO 2024 Guidelines** (PMID: 38490803): Chronic Kidney Disease eGFR stratification.
+   - **CAP 2022 Standards** (PMID: 29194215): Laboratory accreditation and reference interval verification.
