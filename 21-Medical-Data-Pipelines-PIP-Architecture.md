@@ -4,7 +4,7 @@ GeneWise employs a zero-trust, high-throughput, and clinically compliant distrib
 
 ---
 
-## Architecture Summary: 10 Core Medical Pipelines
+## Architecture Summary: 12 Core Medical Pipelines
 
 | Pipeline ID | Name | Primary Domain | Ingestion Latency SLA | Standard / Compliance |
 |:---|:---|:---|:---|:---|
@@ -18,6 +18,8 @@ GeneWise employs a zero-trust, high-throughput, and clinically compliant distrib
 | **PIP-08** | DPDP Act 2023 Consent & Erasure Pipeline | Data Privacy | Immediate / Async batch | DPDP India 2023, GDPR Art 17 |
 | **PIP-09** | Continuous Wearable Telemetry & Arrhythmia | Real-Time Monitoring | &lt; 50 ms window | PhysioNet, MIT-BIH, ISO 13485 |
 | **PIP-10** | CDS Triage & Specialist MDT Escalation Queue | Clinical Safety | &lt; 500 ms triage | NEWS2, MEWS, HL7 FHIR Flag |
+| **PIP-11** | Interactive Clinical Genomics & ACMG 5-Tier Variant Pipeline | Molecular Diagnostics | &lt; 400 ms query | ACMG/AMP 2015, ClinVar, gnomAD |
+| **PIP-12** | Real-Time ICU Telemetry Node #409 Waveform & Freeze Pipeline | Critical Care Monitoring | &lt; 14 ms latency | FIPS 140-3, ACLS, ISO/IEEE 11073 |
 
 ---
 
@@ -260,6 +262,68 @@ flowchart TD
     I --> J["Automated Specialist Triage: Cardiologist, Nephrologist, Intensivist"]
     J --> K["Assemble Pre-Encounter Clinical Dossier with Model Explanations & Citations"]
     K --> L["Clinician Cryptographic Sign-Off & Patient Care Action Plan"]
+```
+
+---
+
+## PIP-11: Interactive Clinical Genomics & ACMG 5-Tier Variant Classification Pipeline
+
+PIP-11 powers the **Genes & Genetics Explorer** and **3D DNA Molecular Simulation Engine**, converting genomic mutations (SNVs, indels, CNVs) into structured clinical classifications according to ACMG/AMP guidelines.
+
+```mermaid
+flowchart TD
+    A["Patient Genomic VCF / Variant Query (e.g., BRCA1 c.5266dupC)"] --> B["Variant Normalization & HGVS Nomenclature Validator"]
+    B --> C["Gene & Chromosome Coordinate Resolver (NCBI RefSeq GRCh38)"]
+    C --> D["Parallel Database Provenance Lookup"]
+    D --> E["ClinVar Expert Panel Classifications & Review Stars (0-4)"]
+    D --> F["gnomAD Exome & Genome Allele Frequencies (POPMAX filter)"]
+    D --> G["OMIM Morbid Map & Mendelian Inheritance Pattern Resolver"]
+    E & F & G --> H["ACMG/AMP 2015 5-Tier Rule Evaluation Engine"]
+    H --> I{"Criteria Aggregator"}
+    I -->|PVS1 + PS1-4 + PM1-6| J["Pathogenic / Likely Pathogenic (Class 4/5)"]
+    I -->|Contradictory / Insufficient Evidence| K["Variant of Uncertain Significance - VUS (Class 3)"]
+    I -->|BA1 / BS1-4 + BP1-7| L["Benign / Likely Benign (Class 1/2)"]
+    J & K & L --> M["Interactive 3D DNA Double-Helix WebGL Engine (Base Pairing Highlight)"]
+    M --> N["Patient Genetic Risk Assessment & NSGC Pedigree Mapper"]
+    N --> O["Certified Cryptographic Educational Credential Issuer"]
+```
+
+---
+
+## PIP-12: Real-Time ICU Telemetry Node #409 Waveform & Freeze Pipeline
+
+PIP-12 drives the real-time transducer stream from bed-side ICU telemetry nodes (Lead-II, Precordial V1, Plethysmography, and Impedance Pneumography), featuring instant waveform freezing, ACLS arrhythmia presets, and exportable clinical telemetry strips.
+
+```mermaid
+flowchart LR
+    subgraph IngressNode["ICU Hardware / Simulated Transducer Ingress"]
+        TRANSDUCER["Node #409 Transducer Feed (14ms Latency)"]
+        LEAD2["Lead-II ECG (25 mm/s, 10 mm/mV)"]
+        LEADV1["Precordial V1 Vector"]
+        PLETH["SpO2 Optical Plethysmogram"]
+        RESP["Thoracic Impedance Pneumography"]
+        TRANSDUCER --> LEAD2 & LEADV1 & PLETH & RESP
+    end
+
+    subgraph SignalProcessing["Real-Time Filter & Anomaly Engine"]
+        ENC["FIPS 140-3 Hardware AES-256 Decryption"]
+        QRS["Pan-Tompkins QRS & QT Profiler"]
+        ANOMALY["Arrhythmia Preset Switcher (Normal, Tachy 128, Brady 44, A-Fib 114)"]
+        FREEZE["Oscilloscope Stream Freezing & Buffer Lock"]
+        ENC --> QRS --> ANOMALY --> FREEZE
+    end
+
+    subgraph ClinicalOutput["Clinician Visualizer & Records"]
+        SVG["Interactive SVG Oscilloscope (Green Glow Shader)"]
+        VITALS["Live Digital Readout: HR, SpO2, MAP, SNR"]
+        DISPATCH["Crash Team Emergency Beacon Broadcast"]
+        EXPORT["One-Click Telemetry Strip Export (PDF/CSV)"]
+        SVG --- VITALS
+        SVG --- EXPORT
+        ANOMALY -->|STAT Panic| DISPATCH
+    end
+
+    IngressNode ==> SignalProcessing ==> ClinicalOutput
 ```
 
 ---
