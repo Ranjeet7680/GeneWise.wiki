@@ -2,7 +2,6 @@
 
 **Platform Overview**
 - [Home](Home)
-- [🎬 Video Walkthrough (4K60)](Home#-official-platform-video-walkthrough-4k60-master)
 - [01. System Architecture](01-System-Architecture)
 - [02. Clinical Decision Support](02-Clinical-Decision-Support)
 - [03. Laboratory Intelligence Engine](03-Laboratory-Intelligence-Engine)
