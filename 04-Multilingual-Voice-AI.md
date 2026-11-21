@@ -2,6 +2,8 @@
 
 ![Multilingual Voice AI](assets/voice-ai-pipeline.svg)
 
+> **Watch in Master Walkthrough**: See Act IV (`01:45 - 02:25`) in the [🎬 Official Platform Video Walkthrough (4K60)](Home#-official-platform-video-walkthrough-4k60-master) demonstrating real-time voice consultations, 13 Indian language dialect switching, audio tuning, and Bi-LSTM predictive sequence trajectory forecasting.
+
 GeneWise features a **ChatGPT-style, real-time voice-to-voice assistant** engineered specifically for the multilingual healthcare landscape of India. It natively supports **13 Indian languages** alongside code-mixed dialects (such as **Hinglish**, **Tanglish**, and **Benglish**).
 
 ---
