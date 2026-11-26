@@ -57,9 +57,11 @@ flowchart TD
 
 ---
 
-## 2. MVP Platform Live Showcase (Production Screenshots)
+## 2. Wireframes / Mock Diagrams of the Proposed Solution (Optional) & Live Showcase
 
-The GeneWise clinical web platform delivers a unified, reactive UI designed with our custom **Clinical Calm** design system. Below are high-resolution screenshots captured directly from our verified production release:
+The GeneWise clinical web platform delivers a unified, reactive UI designed with our custom **Clinical Calm** design system. Below are high-resolution production mock diagrams, screen wireframes, and clinical workflow captures:
+
+> 📘 **Complete Wireframe Blueprints**: For full architectural ASCII wireframes (Desktop 1440px Clinician HUD, 3-Generation Pedigree Studio, 13-Language Voice Assistant, and Mobile 390px Clinical Dock), consult **[Chapter 25: Wireframes & Mock Diagrams of the Proposed Solution](25-Wireframes-Mock-Diagrams-Proposed-Solution)**.
 
 ### Clinical Entry & Interactive Pedigree Intelligence
 
@@ -151,3 +153,4 @@ GeneWise features standardized end-to-end clinical data pipelines and an extensi
 - [22. Clinical Data Visualization Atlas (15 Charts)](22-Clinical-Data-Visualization-Atlas)
 - [23. Explainable Healthcare AI & Evaluation Suite](23-Explainable-Healthcare-AI-Intelligence-Engine)
 - [24. Advanced AI Medical Assistant & Symptom Checker](24-Advanced-AI-Medical-Assistant-Symptom-Checker-Intelligence)
+- [25. Wireframes & Mock Diagrams of Proposed Solution](25-Wireframes-Mock-Diagrams-Proposed-Solution)

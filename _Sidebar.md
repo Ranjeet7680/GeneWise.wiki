@@ -5,6 +5,7 @@
 - [01. System Architecture](01-System-Architecture)
 - [02. Clinical Decision Support](02-Clinical-Decision-Support)
 - [03. Laboratory Intelligence Engine](03-Laboratory-Intelligence-Engine)
+- [25. Wireframes & Mock Diagrams](25-Wireframes-Mock-Diagrams-Proposed-Solution)
 
 **AI & Speech Intelligence**
 - [04. Multilingual Voice AI (13 Lang)](04-Multilingual-Voice-AI)
@@ -24,6 +25,7 @@
 **Pipelines & Visualizations**
 - [21. Medical Data Pipelines (10 PIP)](21-Medical-Data-Pipelines-PIP-Architecture)
 - [22. Clinical Visualization Atlas (15 Charts)](22-Clinical-Data-Visualization-Atlas)
+- [25. Wireframes & Mock Diagrams](25-Wireframes-Mock-Diagrams-Proposed-Solution)
 
 **Security & Governance**
 - [13. Enterprise Healthcare Security](13-Enterprise-Healthcare-Security)
